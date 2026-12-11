@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7ec8ff">
+<title>CHICKEN WAVE</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="game">
+
+  <!-- 시작 화면 -->
+  <section id="startScreen" class="screen active">
+    <div class="start-inner">
+      <div class="logo">🐔</div>
+      <h1 class="title">CHICKEN<br><span>WAVE</span></h1>
+      <p class="tagline">용사닭과 동료닭들이 지키는 마을</p>
+      <div class="menu">
+        <button id="btnAuth" class="btn btn-yellow">로그인 / 회원가입</button>
+        <button id="btnStart" class="btn btn-white">게임 시작</button>
+        <button id="btnStartSettings" class="btn btn-dark">설정</button>
+      </div>
+      <p id="accountLabel" class="hint">로그인 안 됨 · 게스트로 플레이 중</p>
+    </div>
+  </section>
+
+  <!-- 로그인 / 회원가입 -->
+  <section id="authScreen" class="screen">
+    <div class="card">
+      <h2 id="authTitle">로그인</h2>
+      <div class="tabs">
+        <button class="tab active" data-auth="login">로그인</button>
+        <button class="tab" data-auth="signup">회원가입</button>
+      </div>
+      <label class="field"><span>이름</span>
+        <input id="authName" maxlength="12" autocomplete="username" placeholder="예: 용사닭">
+      </label>
+      <label class="field"><span>비밀번호</span>
+        <input id="authPw" type="password" maxlength="40" autocomplete="current-password" placeholder="8자 이상">
+      </label>
+      <div class="pw-meter"><i id="pwBar"></i></div>
+      <p id="authMsg" class="form-msg"></p>
+      <button id="authSubmit" class="btn btn-yellow">로그인</button>
+      <button id="authBack" class="btn btn-ghost">뒤로</button>
+      <p class="tiny">계정과 세이브는 이 브라우저에만 저장됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 세이브 파일 -->
+  <section id="fileScreen" class="screen">
+    <div class="panel">
+      <h2>세이브 파일</h2>
+      <p class="sub" id="fileOwner">게스트</p>
+      <div id="fileList" class="file-list"></div>
+      <button id="fileBack" class="btn btn-dark">뒤로</button>
+    </div>
+  </section>
+
+  <!-- 마을 -->
+  <section id="villageScreen" class="screen fullbleed">
+    <canvas id="villageCanvas"></canvas>
+    <div class="topbar">
+      <div class="pill" id="villageHud">🐔 용사닭</div>
+      <div class="topbar-btns">
+        <button class="icon-btn" id="villageHomeBtn" title="메인 화면">🏠</button>
+        <button class="icon-btn" id="villageSettingsBtn" title="설정">⚙️</button>
+      </div>
+    </div>
+    <div class="npc" id="villageMsg">어, 용사님! 오늘도 왔네!</div>
+    <div class="village-bar">
+      <button class="btn btn-start btn-yellow" id="villageStartBtn">⚔️ 웨이브 시작</button>
+      <button class="btn btn-white" id="villageUpgradeBtn">💪 강화</button>
+      <button class="btn btn-white" id="villagePartyBtn">🐤 동료</button>
+    </div>
+  </section>
+
+  <!-- 전투 -->
+  <section id="waveScreen" class="screen fullbleed">
+    <canvas id="waveCanvas"></canvas>
+    <div class="battle-top">
+      <div class="hp-wrap">
+        <div id="hpFill"></div>
+        <span id="hpText">100 / 100</span>
+      </div>
+      <div class="pill" id="wavePill">🌊 1</div>
+      <div class="pill" id="timePill">⏱ 25</div>
+      <button class="icon-btn" id="pauseBtn" title="일시정지">⏸️</button>
+    </div>
+    <div class="boss-bar" id="bossBar" hidden>
+      <span id="bossNameLbl">여우</span>
+      <div class="boss-hp"><div id="bossFill"></div></div>
+    </div>
+    <div class="battle-bottom">
+      <div class="pill small" id="xpHud">💚 0 · 💙 0</div>
+      <div class="pill small" id="relicHud">유물 없음</div>
+    </div>
+    <button id="attackBtn" class="attack-btn" aria-label="공격">⚔️</button>
+    <div id="waveMsg" class="wave-msg"></div>
+    <div id="controlHint" class="control-hint">이동: 화면 드래그 / 클릭 · WASD &nbsp;|&nbsp; 공격: Space / 버튼</div>
+  </section>
+
+  <!-- 게임 오버 -->
+  <section id="gameoverScreen" class="screen dark">
+    <div class="panel">
+      <div class="over-emoji">💀</div>
+      <h2>게임 오버</h2>
+      <p id="overWave" class="sub">웨이브 1에서 쓰러졌다</p>
+      <div id="overStats" class="over-stats"></div>
+      <button id="overRetry" class="btn btn-yellow">다시 도전</button>
+      <button id="overVillage" class="btn btn-white">마을로</button>
+      <button id="overMain" class="btn btn-dark">메인으로</button>
+    </div>
+  </section>
+
+  <!-- 설정 -->
+  <section id="settingsScreen" class="screen dark">
+    <div class="panel">
+      <h2>설정</h2>
+      <div class="slider-row">
+        <span>효과음</span>
+        <input id="sfxVol" type="range" min="0" max="100" step="1" value="70">
+        <b id="sfxVal">70</b>
+      </div>
+      <div class="slider-row">
+        <span>배경음악</span>
+        <input id="bgmVol" type="range" min="0" max="100" step="1" value="60">
+        <b id="bgmVal">60</b>
+      </div>
+      <p class="tiny" id="settingsSaveState">설정은 자동으로 저장됩니다.</p>
+      <button id="settingsBack" class="btn btn-yellow">뒤로</button>
+      <button id="settingsMain" class="btn btn-dark">메인화면으로</button>
+    </div>
+  </section>
+
+</div>
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+<noscript>이 게임은 자바스크립트가 필요합니다.</noscript>
+<script src="game.js"></script>
+<script src="battle.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
