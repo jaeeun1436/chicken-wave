@@ -142,21 +142,29 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .icon-btn:active { transform: scale(.94); }
 
 .npc {
-  position: absolute; left: 12px; top: calc(70px + env(safe-area-inset-top));
+  position: absolute; left: 12px; bottom: calc(178px + env(safe-area-inset-bottom));
   max-width: 210px; background: #fff; color: #2b1b0f; border-radius: 14px;
   padding: 9px 12px; font-size: 12px; font-weight: 700; line-height: 1.4;
   box-shadow: 0 8px 18px rgba(0, 0, 0, .18); z-index: 4;
 }
 .npc::after {
-  content: ""; position: absolute; left: 22px; bottom: -8px;
-  border: 8px solid transparent; border-top-color: #fff; border-bottom: 0;
+  content: ""; position: absolute; left: 22px; top: -8px;
+  border: 8px solid transparent; border-bottom-color: #fff; border-top: 0;
+}
+
+.village-tip {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: calc(124px + env(safe-area-inset-bottom)); z-index: 5;
+  width: max-content; max-width: 88vw; text-align: center; pointer-events: none;
+  background: rgba(20, 40, 20, .55); color: #fff; font-size: 11px; font-weight: 700;
+  padding: 6px 11px; border-radius: 999px; backdrop-filter: blur(4px);
 }
 
 .village-bar {
   position: absolute; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; z-index: 6;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; z-index: 6;
 }
-.village-bar .btn { width: 100%; }
+.village-bar .btn { width: 100%; font-size: 14px; padding: 13px 6px; }
 #villageStartBtn { grid-column: 1 / -1; font-size: 18px; min-height: 56px; }
 
 /* ---------- 전투 ---------- */
@@ -356,6 +364,22 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 }
 @media (min-width: 900px) {
   .modal { width: 420px; }
-  .village-bar { left: 50%; right: auto; transform: translateX(-50%); width: 520px; }
-  .npc { top: auto; bottom: 120px; }
+  .village-bar { left: 50%; right: auto; transform: translateX(-50%); width: 560px; }
+  .npc { bottom: 186px; }
 }
+
+/* ---------- 의뢰 게시판 ---------- */
+.quest-card {
+  background: #f7fafc; border: 1px solid #e7eef5; border-radius: 14px;
+  padding: 11px 13px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px;
+}
+.quest-card b { font-size: 14px; color: #1b2530; }
+.quest-card small { font-size: 11px; color: #7b8898; }
+.quest-card .q-reward { font-size: 12px; font-weight: 800; color: #a06a00; }
+.quest-bar { height: 8px; border-radius: 99px; background: #e6edf4; overflow: hidden; margin-top: 4px; }
+.quest-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd93b, #ffb020); }
+.quest-accept {
+  border: 0; border-radius: 10px; padding: 9px 11px; margin-top: 4px; font: inherit;
+  font-size: 12px; font-weight: 800; background: #ffd93b; color: #5a2d00; cursor: pointer; align-self: flex-start;
+}
+.quest-accept:active { transform: translateY(1px); }
